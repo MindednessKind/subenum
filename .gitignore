@@ -1,0 +1,12 @@
+# Build output
+/dist/
+/runs/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
