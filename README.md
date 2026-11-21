@@ -25,9 +25,19 @@ ssh user@server 'chmod +x /usr/local/bin/subenum && subenum example.com'
 
 ## 自行编译
 
+Go 源码位于 `src/go/`，根目录 `Makefile` 是构建入口：
+
 ```bash
-cd go
-./build.sh          # Linux/macOS；Windows 用 build.bat
+make                 # 当前平台 -> dist/subenum(.exe)
+make windows-amd64   # 单目标
+make cross           # 五平台 -> dist/
+make test            # go test + Python 语法检查
+```
+
+Windows 上用 `mingw32-make` 替代 `make`。Go 不在 PATH 时显式传入：
+
+```bash
+mingw32-make GO=D:/Tools/go/bin/go.exe cross
 ```
 
 要求 Go 1.26+。依赖已 `go mod vendor`，离线也能编译；产物自动写入 `dist/`。
@@ -97,6 +107,6 @@ CSV 带 UTF-8 BOM，Excel 直接打开不乱码。
 
 - 被动源从部分网络访问较慢或超时，各源彼此隔离，单个失败不影响整体；可用 `--sources` 精简或 `--proxy` 加速。
 - 泛解析检测只在启用 `--brute` 时执行，避免误删真实被动结果。
-- 1.0.0 的全端口扫描与 HTTP/TLS 指纹代码已从主流水线移除，归档在 `go/_attic/`（Go 工具链不会编译），仅作参考。
+- 1.0.0 的全端口扫描与 HTTP/TLS 指纹代码已从主流水线移除，归档在 `src/go/_attic/`（Go 工具链不会编译），仅作参考。
 
 仅用于你已获得明确授权的目标。

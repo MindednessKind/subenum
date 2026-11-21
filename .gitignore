@@ -1,5 +1,10 @@
 # Build output
-/dist/
+/dist/*
+!/dist/.gitkeep
+/*.exe
+/*.test
+/src/go/*.exe
+/src/go/*.test
 /runs/
 
 # Python
